@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://delta-recovery-ai.onrender.com/sitemap.xml
