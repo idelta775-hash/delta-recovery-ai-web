@@ -1,0 +1,9 @@
+(function(root,factory){if(typeof module==='object')module.exports=factory();else root.RecoveryLead=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const EMAIL='suporte@deltamusic.com.br';
+const options={size:['ate100','101-500','501-2000','2001+','nao_informar'],goal:['demo','piloto','proposta','duvida'],source:['delta_studio','app','direto']};
+const sizes={'ate100':'Até 100','101-500':'101–500','501-2000':'501–2.000','2001+':'Mais de 2.000','nao_informar':'Não informado'};
+const goals={demo:'Demonstração',piloto:'Piloto gratuito',proposta:'Solicitação de proposta',duvida:'Dúvida comercial'};
+function prepare(x){if(!x||x.consent!==true)throw Error('Confirme o uso dos dados para responder ao pedido.');const company=String(x.company||'').trim();if(company.length<2||company.length>100||/[\x00-\x1f\x7f]/.test(company))throw Error('Informe uma empresa válida (2 a 100 caracteres).');if(!options.size.includes(x.size)||!options.goal.includes(x.goal)||!options.source.includes(x.source))throw Error('Selecione opções válidas.');const body=['Olá, equipe Delta Recovery AI.','', 'Empresa: '+company,'Quantidade de clientes: '+sizes[x.size],'Interesse: '+goals[x.goal],'Origem: '+x.source,'','Autorizo o contato exclusivamente para responder a esta solicitação.','Estou ciente de que o piloto é gratuito e que esta mensagem não gera cobrança ou contrato.'].join('\r\n');const subject='[Delta Recovery AI] '+goals[x.goal];return {recipient:EMAIL,subject,body,mailto:'mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}}
+return {EMAIL,prepare,options};
+});
